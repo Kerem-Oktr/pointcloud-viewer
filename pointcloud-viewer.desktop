@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PointCloud Viewer
+GenericName=Point Cloud Viewer
+Comment=Lightweight 3D viewer for .pcd point cloud maps
+Exec=/home/kerem/pointcloud-viewer/launch.sh %F
+Icon=/home/kerem/pointcloud-viewer/icon.svg
+Terminal=false
+Categories=Graphics;Science;3DGraphics;Viewer;
+MimeType=application/x-pcd;
+StartupNotify=true
+StartupWMClass=PointCloud Viewer

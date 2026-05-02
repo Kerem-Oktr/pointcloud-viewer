@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';" />
+    <title>PointCloud Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../node_modules/three/build/three.module.js",
+          "three/addons/": "../node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">
+          <span class="logo"></span>
+          <span class="title">PointCloud Viewer</span>
+        </div>
+        <div class="actions">
+          <button id="btn-open" title="Open .pcd file (Ctrl+O)">Open</button>
+          <button id="btn-reset" title="Reset camera (R)" disabled>Reset View</button>
+          <div class="sep"></div>
+          <label class="ctrl">
+            <span>Size</span>
+            <input id="point-size" type="range" min="0.5" max="8" step="0.1" value="1.5" disabled />
+          </label>
+          <label class="ctrl">
+            <span>Color</span>
+            <select id="color-mode" disabled>
+              <option value="rgb">RGB (if any)</option>
+              <option value="height" selected>Height</option>
+              <option value="intensity">Intensity</option>
+              <option value="single">Single</option>
+            </select>
+          </label>
+          <label class="ctrl">
+            <span>BG</span>
+            <select id="bg-mode">
+              <option value="dark" selected>Dark</option>
+              <option value="grid">Grid</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main id="viewport">
+        <canvas id="three-canvas"></canvas>
+
+        <div id="dropzone" class="active">
+          <div class="dz-inner">
+            <div class="dz-icon"></div>
+            <h2>Drop a <code>.pcd</code> file here</h2>
+            <p>or</p>
+            <button id="dz-btn">Browse files</button>
+            <p class="hint">Supports ASCII and binary PCD (PCL Point Cloud Data v0.7)</p>
+          </div>
+        </div>
+
+        <div id="hud">
+          <div class="hud-row"><span>File</span><b id="hud-file">—</b></div>
+          <div class="hud-row"><span>Points</span><b id="hud-points">0</b></div>
+          <div class="hud-row"><span>Bounds</span><b id="hud-bounds">—</b></div>
+        </div>
+
+        <div id="toast"></div>
+      </main>
+
+      <footer id="statusbar">
+        <span id="status-msg">Ready</span>
+        <span class="spacer"></span>
+        <span class="hint">LMB rotate · RMB pan · Wheel zoom · F frame · R reset</span>
+      </footer>
+    </div>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

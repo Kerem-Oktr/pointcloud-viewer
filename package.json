@@ -1,0 +1,51 @@
+{
+  "name": "pointcloud-viewer",
+  "productName": "PointCloud Viewer",
+  "version": "1.0.0",
+  "description": "Lightweight desktop viewer for .pcd point cloud maps",
+  "main": "main.js",
+  "author": "Kerem-Oktr",
+  "license": "MIT",
+  "homepage": "https://github.com/Kerem-Oktr/pointcloud-viewer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kerem-Oktr/pointcloud-viewer.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "sharp": "^0.34.5"
+  },
+  "build": {
+    "appId": "com.keremoktr.pointcloudviewer",
+    "productName": "PointCloud Viewer",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "icon.svg",
+      "node_modules/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png",
+      "mimeTypes": [
+        "application/x-pcd"
+      ],
+      "synopsis": "Lightweight 3D viewer for .pcd point cloud maps"
+    },
+    "appImage": {
+      "artifactName": "PointCloud-Viewer-${version}-${arch}.AppImage"
+    }
+  }
+}
