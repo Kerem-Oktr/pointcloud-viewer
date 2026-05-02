@@ -1,7 +1,7 @@
 {
   "name": "pointcloud-viewer",
   "productName": "PointCloud Viewer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lightweight desktop viewer for .pcd point cloud maps",
   "main": "main.js",
   "author": "Kerem-Oktr",
@@ -13,7 +13,10 @@
   },
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --linux AppImage"
+    "dist": "electron-builder --linux AppImage",
+    "dist:win": "electron-builder --win portable --x64",
+    "dist:mac": "electron-builder --mac zip --x64 --arm64",
+    "dist:all": "electron-builder -lwm"
   },
   "dependencies": {
     "three": "^0.160.0"
@@ -34,18 +37,30 @@
       "node_modules/**/*"
     ],
     "linux": {
-      "target": [
-        "AppImage"
-      ],
+      "target": ["AppImage"],
       "category": "Graphics",
       "icon": "build/icon.png",
-      "mimeTypes": [
-        "application/x-pcd"
-      ],
+      "mimeTypes": ["application/x-pcd"],
       "synopsis": "Lightweight 3D viewer for .pcd point cloud maps"
     },
     "appImage": {
       "artifactName": "PointCloud-Viewer-${version}-${arch}.AppImage"
+    },
+    "win": {
+      "target": ["portable"],
+      "icon": "build/icon.png",
+      "artifactName": "PointCloud-Viewer-${version}-windows-${arch}.exe",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "PointCloud-Viewer-${version}-windows-${arch}.exe"
+    },
+    "mac": {
+      "target": [{ "target": "zip", "arch": ["x64", "arm64"] }],
+      "icon": "build/icon.png",
+      "category": "public.app-category.graphics-design",
+      "artifactName": "PointCloud-Viewer-${version}-mac-${arch}.zip",
+      "identity": null
     }
   }
 }
